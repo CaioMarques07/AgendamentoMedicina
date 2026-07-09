@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Médicos — Clínica Vitalis</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div>
+        <div class="brand-name">Clínica Vitalis</div>
+        <div class="brand-sub">Sistema de agendamento</div>
+      </div>
+    </div>
+    <ul class="nav-list">
+      <li><a href="index.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+        Painel</a></li>
+      <li><a href="agendamentos.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Agendamentos</a></li>
+      <li><a href="pacientes.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        Pacientes</a></li>
+      <li><a href="medicos.html" class="active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v3a2 2 0 01-2 2H4M15 3v3a2 2 0 002 2h3"/><rect x="4" y="8" width="16" height="13" rx="2"/><path d="M12 12v5M9.5 14.5h5"/></svg>
+        Médicos</a></li>
+    </ul>
+    <div class="sidebar-footer">Projeto 3 · Sistema de Agendamento<br>© Clínica Vitalis</div>
+  </aside>
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Corpo clínico</span>
+        <h1>Médicos</h1>
+        <p class="subtitle">Cadastre os profissionais e seus horários de atendimento.</p>
+      </div>
+      <button class="btn btn-accent" id="btn-novo-medico">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Novo médico
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-field" style="min-width:260px">
+        <label for="busca">Buscar por nome ou especialidade</label>
+        <input type="text" id="busca" placeholder="Ex: Cardiologia">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table id="tabela-medicos">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Especialidade</th>
+              <th>CRM</th>
+              <th>Dias de atendimento</th>
+              <th>Horário</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-medicos"></tbody>
+        </table>
+      </div>
+      <div id="estado-vazio" class="empty-state" style="display:none">
+        <h3>Nenhum médico encontrado</h3>
+        <p>Cadastre o primeiro profissional ou ajuste sua busca.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal de cadastro/edição -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-titulo">Novo médico</h2>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <form id="form-medico">
+      <input type="hidden" id="medico-id">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" required placeholder="Ex: Dr. Fernando Prado">
+          <span class="error">Informe o nome do médico.</span>
+        </div>
+        <div class="field">
+          <label for="especialidade">Especialidade <span class="req">*</span></label>
+          <input type="text" id="especialidade" required placeholder="Ex: Dermatologia">
+          <span class="error">Informe a especialidade.</span>
+        </div>
+        <div class="field">
+          <label for="crm">CRM <span class="req">*</span></label>
+          <input type="text" id="crm" required placeholder="Ex: CRM 12345-SP">
+          <span class="error">Informe o número do CRM.</span>
+        </div>
+        <div class="field">
+          <label for="inicio">Início do expediente <span class="req">*</span></label>
+          <input type="time" id="inicio" required>
+        </div>
+        <div class="field">
+          <label for="fim">Fim do expediente <span class="req">*</span></label>
+          <input type="time" id="fim" required>
+        </div>
+        <div class="field full">
+          <label>Dias de atendimento <span class="req">*</span></label>
+          <div class="checkbox-row" id="dias-atendimento">
+            <label class="checkbox-pill"><input type="checkbox" value="1"> Seg</label>
+            <label class="checkbox-pill"><input type="checkbox" value="2"> Ter</label>
+            <label class="checkbox-pill"><input type="checkbox" value="3"> Qua</label>
+            <label class="checkbox-pill"><input type="checkbox" value="4"> Qui</label>
+            <label class="checkbox-pill"><input type="checkbox" value="5"> Sex</label>
+            <label class="checkbox-pill"><input type="checkbox" value="6"> Sáb</label>
+            <label class="checkbox-pill"><input type="checkbox" value="0"> Dom</label>
+          </div>
+          <span class="error" id="erro-dias">Selecione ao menos um dia.</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar médico</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/medicos.js"></script>
+</body>
+</html>

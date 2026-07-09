@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamentos — Clínica Vitalis</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div>
+        <div class="brand-name">Clínica Vitalis</div>
+        <div class="brand-sub">Sistema de agendamento</div>
+      </div>
+    </div>
+    <ul class="nav-list">
+      <li><a href="index.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+        Painel</a></li>
+      <li><a href="agendamentos.html" class="active">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Agendamentos</a></li>
+      <li><a href="pacientes.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        Pacientes</a></li>
+      <li><a href="medicos.html">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v3a2 2 0 01-2 2H4M15 3v3a2 2 0 002 2h3"/><rect x="4" y="8" width="16" height="13" rx="2"/><path d="M12 12v5M9.5 14.5h5"/></svg>
+        Médicos</a></li>
+    </ul>
+    <div class="sidebar-footer">Projeto 3 · Sistema de Agendamento<br>© Clínica Vitalis</div>
+  </aside>
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Agenda</span>
+        <h1>Agendamentos</h1>
+        <p class="subtitle">Marque consultas, controle status e evite conflitos de horário.</p>
+      </div>
+      <button class="btn btn-accent" id="btn-novo-agendamento">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        Novo agendamento
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-field">
+        <label for="filtro-data">Data</label>
+        <input type="date" id="filtro-data">
+      </div>
+      <div class="filter-field">
+        <label for="filtro-medico">Médico</label>
+        <select id="filtro-medico"><option value="">Todos</option></select>
+      </div>
+      <div class="filter-field">
+        <label for="filtro-status">Status</label>
+        <select id="filtro-status">
+          <option value="">Todos</option>
+          <option value="agendado">Agendado</option>
+          <option value="confirmado">Confirmado</option>
+          <option value="concluido">Concluído</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+      <div class="filter-field" style="min-width:200px">
+        <label for="filtro-paciente">Paciente</label>
+        <input type="text" id="filtro-paciente" placeholder="Nome do paciente">
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-limpar-filtros" style="align-self:center; margin-bottom:1px;">Limpar filtros</button>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table id="tabela-agendamentos">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Hora</th>
+              <th>Paciente</th>
+              <th>Médico</th>
+              <th>Motivo</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-agendamentos"></tbody>
+        </table>
+      </div>
+      <div id="estado-vazio" class="empty-state" style="display:none">
+        <h3>Nenhum agendamento encontrado</h3>
+        <p>Crie um novo agendamento ou ajuste os filtros acima.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal de cadastro/edição -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-titulo">Novo agendamento</h2>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <form id="form-agendamento">
+      <input type="hidden" id="agendamento-id">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="pacienteId">Paciente <span class="req">*</span></label>
+          <select id="pacienteId" required></select>
+          <span class="error">Selecione um paciente.</span>
+          <span class="hint" id="hint-sem-paciente" style="display:none">Nenhum paciente cadastrado — <a href="pacientes.html" style="color:var(--color-primary); font-weight:600;">cadastre um primeiro</a>.</span>
+        </div>
+        <div class="field full">
+          <label for="medicoId">Médico <span class="req">*</span></label>
+          <select id="medicoId" required></select>
+          <span class="error">Selecione um médico.</span>
+          <span class="hint" id="hint-sem-medico" style="display:none">Nenhum médico cadastrado — <a href="medicos.html" style="color:var(--color-primary); font-weight:600;">cadastre um primeiro</a>.</span>
+          <span class="hint" id="hint-medico-horario"></span>
+        </div>
+        <div class="field">
+          <label for="data">Data <span class="req">*</span></label>
+          <input type="date" id="data" required>
+          <span class="error" id="erro-data">Selecione uma data válida.</span>
+        </div>
+        <div class="field">
+          <label for="hora">Hora <span class="req">*</span></label>
+          <input type="time" id="hora" required step="900">
+          <span class="error" id="erro-hora">Este horário está indisponível.</span>
+        </div>
+        <div class="field full">
+          <label for="motivo">Motivo da consulta <span class="req">*</span></label>
+          <input type="text" id="motivo" required placeholder="Ex: Consulta de rotina, retorno, exame...">
+          <span class="error">Informe o motivo da consulta.</span>
+        </div>
+        <div class="field full">
+          <label for="observacoes">Observações</label>
+          <textarea id="observacoes" placeholder="Informações adicionais relevantes para o atendimento"></textarea>
+        </div>
+        <div class="field full" id="campo-status" style="display:none">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="agendado">Agendado</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="concluido">Concluído</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar agendamento</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/storage.js"></script>
+<script src="js/agendamentos.js"></script>
+</body>
+</html>
