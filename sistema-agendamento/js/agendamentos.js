@@ -1,9 +1,3 @@
-/**
- * agendamentos.js
- * Criação, edição, filtro e mudança de status de agendamentos.
- * Valida se o médico atende no dia da semana escolhido, dentro
- * do seu horário de expediente, e impede horários duplicados.
- */
 
 function toast(mensagem, tipo) {
   const el = document.getElementById('toast');
