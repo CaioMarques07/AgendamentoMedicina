@@ -1,8 +1,3 @@
-/**
- * dashboard.js
- * Monta os cartões de estatísticas e a "trilha do dia" (day-rail)
- * com os agendamentos de hoje.
- */
 
 function toast(mensagem, tipo) {
   const el = document.getElementById('toast');

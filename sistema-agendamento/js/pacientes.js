@@ -1,8 +1,3 @@
-/**
- * pacientes.js
- * CRUD completo de pacientes: listagem com busca, cadastro,
- * edição e remoção, com validação de formulário e máscaras.
- */
 
 function toast(mensagem, tipo) {
   const el = document.getElementById('toast');

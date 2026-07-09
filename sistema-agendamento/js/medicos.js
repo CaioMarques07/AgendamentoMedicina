@@ -1,8 +1,4 @@
-/**
- * medicos.js
- * CRUD completo de médicos: listagem com busca, cadastro,
- * edição e remoção, incluindo dias e horário de atendimento.
- */
+
 
 function toast(mensagem, tipo) {
   const el = document.getElementById('toast');

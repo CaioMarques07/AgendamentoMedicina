@@ -1,10 +1,3 @@
-/**
- * storage.js
- * Camada de persistência do sistema (usa localStorage do navegador).
- * Todas as páginas (pacientes, médicos, agendamentos, dashboard)
- * usam este arquivo para ler/gravar dados, garantindo uma única
- * fonte de verdade para o sistema inteiro.
- */
 
 const DB_KEYS = {
   PACIENTES: 'clinica_pacientes',
